@@ -1,0 +1,11 @@
+target/
+logs/
+data/*.db
+data/*.db-journal
+data/admin-credentials.txt
+data/stop.signal
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store

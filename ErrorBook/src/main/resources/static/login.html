@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin login - ErrorBook</title>
+  <meta name="description" content="ErrorBook - a searchable knowledge base of programming errors, causes and fixes.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="auth-wrap">
+      <div class="auth-card fade-up">
+        <div class="text-center mb-4">
+          <img src="/images/logo.svg" width="56" height="56" alt="ErrorBook logo">
+          <h1 class="h3 fw-bold mt-3 mb-1">Admin sign in</h1>
+          <p class="text-muted mb-0">Manage errors, categories and languages.</p>
+        </div>
+        <div class="alert alert-danger d-none" id="login-error" role="alert"></div>
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="username">Username</label>
+            <input class="form-control form-control-lg" id="username" name="username" type="text" autocomplete="username" required autofocus>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-group input-group-lg">
+              <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+              <button class="btn btn-outline-secondary" type="button" id="toggle-password" aria-label="Show or hide password"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg w-100" type="submit" id="login-btn"><i class="bi bi-box-arrow-in-right me-1"></i>Sign in</button>
+        </form>
+        <p class="text-muted small text-center mt-4 mb-0">First run? The generated password is shown in the console window and in <code>data/admin-credentials.txt</code>.</p>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

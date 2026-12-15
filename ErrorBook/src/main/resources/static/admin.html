@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - ErrorBook</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="/"><img src="/images/logo.svg" width="36" height="36" alt=""><span class="brand-text">Error<span>Book</span></span></a>
+      <button class="nav-btn active" type="button" data-view="dashboard"><i class="bi bi-speedometer2"></i>Dashboard</button>
+      <button class="nav-btn" type="button" data-view="errors"><i class="bi bi-bug"></i>Errors</button>
+      <button class="nav-btn" type="button" data-view="categories"><i class="bi bi-tags"></i>Categories</button>
+      <button class="nav-btn" type="button" data-view="languages"><i class="bi bi-translate"></i>Languages</button>
+      <div class="grow"></div>
+      <a class="nav-btn" href="/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>View website</a>
+      <button class="nav-btn" type="button" id="btn-account"><i class="bi bi-key"></i>Change password</button>
+      <button class="nav-btn" type="button" id="btn-logout"><i class="bi bi-box-arrow-right"></i>Sign out</button>
+      <div class="who"><i class="bi bi-person-circle me-1"></i><span id="who-name">admin</span></div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <button class="btn btn-icon" type="button" id="sidebar-toggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
+        <h1 id="view-title">Dashboard</h1>
+        <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Switch light or dark theme"></button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="admin-view active" id="view-dashboard">
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon"><i class="bi bi-bug"></i></div><div><div class="stat-value" id="ds-errors">-</div><div class="stat-label">Errors</div></div></div></div>
+          <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon"><i class="bi bi-translate"></i></div><div><div class="stat-value" id="ds-languages">-</div><div class="stat-label">Languages</div></div></div></div>
+          <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon"><i class="bi bi-tags"></i></div><div><div class="stat-value" id="ds-categories">-</div><div class="stat-label">Categories</div></div></div></div>
+          <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon"><i class="bi bi-eye"></i></div><div><div class="stat-value" id="ds-views">-</div><div class="stat-label">Total views</div></div></div></div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-lg-6"><div class="panel h-100"><h2>Errors by language</h2><div id="ds-by-language"></div></div></div>
+          <div class="col-lg-6"><div class="panel h-100"><h2>Errors by category</h2><div id="ds-by-category"></div></div></div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-6"><div class="panel h-100"><h2>Most viewed</h2><div id="ds-popular"></div></div></div>
+          <div class="col-lg-6"><div class="panel h-100"><h2>Recently added</h2><div id="ds-recent"></div></div></div>
+        </div>
+      </section>
+
+      <!-- ERRORS -->
+      <section class="admin-view" id="view-errors">
+        <div class="panel mb-3">
+          <form class="row g-2 align-items-end" id="err-filter" autocomplete="off">
+            <div class="col-12 col-lg-3"><label class="form-label small text-muted mb-1" for="ea-q">Search</label><input class="form-control" id="ea-q" type="search" placeholder="Title, message, keyword" maxlength="200"></div>
+            <div class="col-6 col-lg-2"><label class="form-label small text-muted mb-1" for="ea-language">Language</label><select class="form-select" id="ea-language"></select></div>
+            <div class="col-6 col-lg-2"><label class="form-label small text-muted mb-1" for="ea-category">Category</label><select class="form-select" id="ea-category"></select></div>
+            <div class="col-6 col-lg-2"><label class="form-label small text-muted mb-1" for="ea-sort">Sort</label>
+              <select class="form-select" id="ea-sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title A-Z</option><option value="titledesc">Title Z-A</option><option value="popular">Most viewed</option></select></div>
+            <div class="col-6 col-lg-3 d-flex gap-2"><button class="btn btn-outline-primary flex-fill" type="button" id="ea-clear">Clear</button><button class="btn btn-primary flex-fill" type="button" id="btn-add-error"><i class="bi bi-plus-lg me-1"></i>Add error</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-wrap"><table class="table table-hover mb-0">
+            <thead><tr><th>Title</th><th>Language</th><th>Category</th><th class="text-end">Views</th><th>Added</th><th class="text-end">Actions</th></tr></thead>
+            <tbody id="errors-body"></tbody>
+          </table></div>
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 mt-3"><div class="result-info" id="errors-info"></div><div id="errors-pagination"></div></div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="admin-view" id="view-categories">
+        <div class="d-flex justify-content-end mb-3"><button class="btn btn-primary" type="button" id="btn-add-category"><i class="bi bi-plus-lg me-1"></i>Add category</button></div>
+        <div class="panel"><div class="table-wrap"><table class="table table-hover mb-0">
+          <thead><tr><th style="width:60px">Icon</th><th>Name</th><th>Description</th><th class="text-end">Errors</th><th class="text-end">Actions</th></tr></thead>
+          <tbody id="categories-body"></tbody></table></div></div>
+      </section>
+
+      <!-- LANGUAGES -->
+      <section class="admin-view" id="view-languages">
+        <div class="d-flex justify-content-end mb-3"><button class="btn btn-primary" type="button" id="btn-add-language"><i class="bi bi-plus-lg me-1"></i>Add language</button></div>
+        <div class="panel"><div class="table-wrap"><table class="table table-hover mb-0">
+          <thead><tr><th>Name</th><th>Description</th><th>Highlighting</th><th class="text-end">Errors</th><th class="text-end">Actions</th></tr></thead>
+          <tbody id="languages-body"></tbody></table></div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Error form modal -->
+  <div class="modal fade" id="error-modal" tabindex="-1" aria-labelledby="error-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+      <form id="error-form" novalidate>
+        <div class="modal-header"><h2 class="modal-title h5" id="error-modal-title">Add error</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <input type="hidden" name="errorId">
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="ef-title">Title *</label><input class="form-control" id="ef-title" name="title" maxlength="200" placeholder="e.g. NullPointerException"></div>
+            <div class="col-md-6"><label class="form-label" for="ef-language">Programming language *</label><select class="form-select" id="ef-language" name="languageId"></select></div>
+            <div class="col-md-6"><label class="form-label" for="ef-category">Category *</label><select class="form-select" id="ef-category" name="categoryId"></select></div>
+            <div class="col-12"><label class="form-label" for="ef-message">Error message *</label><textarea class="form-control code-input" id="ef-message" name="errorMessage" rows="3" maxlength="2000" placeholder="Paste the exact message that the compiler or runtime prints"></textarea></div>
+            <div class="col-12"><label class="form-label" for="ef-keywords">Keywords</label><input class="form-control" id="ef-keywords" name="keywords" maxlength="500" placeholder="comma separated, e.g. null, reference, crash"></div>
+            <div class="col-12"><label class="form-label" for="ef-description">Description *</label><textarea class="form-control" id="ef-description" name="description" rows="2" maxlength="5000"></textarea></div>
+            <div class="col-md-6"><label class="form-label" for="ef-causes">Common causes <span class="text-muted small">(one per line)</span></label><textarea class="form-control" id="ef-causes" name="commonCauses" rows="4" maxlength="5000"></textarea></div>
+            <div class="col-md-6"><label class="form-label" for="ef-steps">Solution steps * <span class="text-muted small">(one per line)</span></label><textarea class="form-control" id="ef-steps" name="solutionSteps" rows="4" maxlength="8000"></textarea></div>
+            <div class="col-12"><label class="form-label" for="ef-explanation">Explanation *</label><textarea class="form-control" id="ef-explanation" name="explanation" rows="3" maxlength="8000"></textarea></div>
+            <div class="col-12"><label class="form-label" for="ef-code">Corrected code example</label><textarea class="form-control code-input" id="ef-code" name="correctedCode" rows="7" maxlength="20000" spellcheck="false"></textarea></div>
+            <div class="col-12">
+              <label class="form-label" for="ef-related-search">Related errors</label>
+              <div id="ef-related-chips"></div>
+              <input class="form-control" id="ef-related-search" type="search" placeholder="Type to search for an error to link" autocomplete="off">
+              <div class="related-results d-none" id="ef-related-results"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="error-save">Save error</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <!-- Category form modal -->
+  <div class="modal fade" id="category-modal" tabindex="-1" aria-labelledby="category-modal-title" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <form id="category-form" novalidate>
+        <div class="modal-header"><h2 class="modal-title h5" id="category-modal-title">Add category</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <input type="hidden" name="categoryId">
+          <div class="mb-3"><label class="form-label" for="cf-name">Name *</label><input class="form-control" id="cf-name" name="name" maxlength="60"></div>
+          <div class="mb-3"><label class="form-label" for="cf-description">Description</label><textarea class="form-control" id="cf-description" name="description" rows="2" maxlength="300"></textarea></div>
+          <div class="mb-1"><label class="form-label" for="cf-icon">Icon</label><div class="input-group"><span class="input-group-text"><i class="bi bi-bug" id="cf-icon-preview"></i></span><select class="form-select" id="cf-icon" name="icon"></select></div></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="category-save">Save category</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <!-- Language form modal -->
+  <div class="modal fade" id="language-modal" tabindex="-1" aria-labelledby="language-modal-title" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <form id="language-form" novalidate>
+        <div class="modal-header"><h2 class="modal-title h5" id="language-modal-title">Add language</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <input type="hidden" name="languageRecordId">
+          <div class="mb-3"><label class="form-label" for="lf-name">Name *</label><input class="form-control" id="lf-name" name="name" maxlength="50"></div>
+          <div class="mb-3"><label class="form-label" for="lf-description">Description</label><textarea class="form-control" id="lf-description" name="description" rows="2" maxlength="300"></textarea></div>
+          <div class="row g-3">
+            <div class="col-6"><label class="form-label" for="lf-color">Badge colour</label><input class="form-control form-control-color w-100" id="lf-color" name="color" type="color" value="#6c757d"></div>
+            <div class="col-6"><label class="form-label" for="lf-alias">Code highlighting</label><select class="form-select" id="lf-alias" name="highlightAlias"></select></div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="language-save">Save language</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="confirm-title"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Please confirm</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="confirm-text"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-danger" id="confirm-ok"><i class="bi bi-trash me-1"></i>Delete</button></div>
+    </div></div>
+  </div>
+
+  <!-- Change password -->
+  <div class="modal fade" id="password-modal" tabindex="-1" aria-labelledby="password-title" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <form id="password-form" novalidate>
+        <div class="modal-header"><h2 class="modal-title h5" id="password-title">Change password</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label" for="pw-current">Current password</label><input class="form-control" id="pw-current" name="currentPassword" type="password" autocomplete="current-password"></div>
+          <div class="mb-3"><label class="form-label" for="pw-new">New password (8 or more characters)</label><input class="form-control" id="pw-new" name="newPassword" type="password" autocomplete="new-password"></div>
+          <div class="mb-1"><label class="form-label" for="pw-confirm">Repeat new password</label><input class="form-control" id="pw-confirm" name="confirmPassword" type="password" autocomplete="new-password"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="password-save">Change password</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

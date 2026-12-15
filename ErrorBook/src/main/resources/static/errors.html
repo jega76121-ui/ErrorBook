@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Errors - ErrorBook</title>
+  <meta name="description" content="ErrorBook - a searchable knowledge base of programming errors, causes and fixes.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="container">
+      <div class="page-head fade-up">
+        <h1 class="fw-bold mb-1">Explore errors</h1>
+        <p class="text-muted mb-0">Search by title, message or keyword, then narrow down by language and category.</p>
+      </div>
+      <form class="filter-bar row g-2 align-items-end" id="filter-form" autocomplete="off">
+        <div class="col-12 col-lg-4">
+          <label class="form-label small text-muted mb-1" for="f-q">Search</label>
+          <div class="input-group"><span class="input-group-text bg-transparent"><i class="bi bi-search"></i></span><input type="search" class="form-control" id="f-q" placeholder="Error title, message or keyword" maxlength="200"></div>
+        </div>
+        <div class="col-6 col-lg-2"><label class="form-label small text-muted mb-1" for="f-language">Language</label><select class="form-select" id="f-language"><option value="">All languages</option></select></div>
+        <div class="col-6 col-lg-2"><label class="form-label small text-muted mb-1" for="f-category">Category</label><select class="form-select" id="f-category"><option value="">All categories</option></select></div>
+        <div class="col-6 col-lg-2"><label class="form-label small text-muted mb-1" for="f-sort">Sort by</label>
+          <select class="form-select" id="f-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title A to Z</option>
+            <option value="titledesc">Title Z to A</option>
+            <option value="popular">Most viewed</option>
+          </select></div>
+        <div class="col-6 col-lg-2"><button class="btn btn-outline-primary w-100" type="button" id="f-clear"><i class="bi bi-x-circle me-1"></i>Clear filters</button></div>
+      </form>
+      <div class="d-flex justify-content-between align-items-center my-3"><div class="result-info" id="result-info" aria-live="polite"></div></div>
+      <div class="row g-3" id="results"></div>
+      <div class="my-4" id="pagination"></div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/errors.js"></script>
+</body>
+</html>

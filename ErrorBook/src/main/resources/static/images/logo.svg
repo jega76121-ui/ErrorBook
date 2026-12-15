@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ErrorBook logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <path d="M18 16h22a6 6 0 0 1 6 6v26H24a6 6 0 0 1-6-6z" fill="#fff" fill-opacity=".22"/>
+  <path d="M22 14h22a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="3"/>
+  <ellipse cx="33" cy="33" rx="6" ry="8" fill="#fff"/>
+  <circle cx="33" cy="23.5" r="3.4" fill="#fff"/>
+  <path d="M27 29l-5-3M27 35h-5M27 41l-5 3M39 29l5-3M39 35h5M39 41l5 3M31 21l-2-4M35 21l2-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+</svg>
